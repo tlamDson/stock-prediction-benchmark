@@ -1,0 +1,59 @@
+{
+  "scraped_at_utc": "2026-07-31T10:04:59+00:00",
+  "yfinance_version": "1.5.2",
+  "start_date": "2020-01-01",
+  "interval": "1d",
+  "validation_passed": true,
+  "tickers": {
+    "AAPL": {
+      "ticker": "AAPL",
+      "mode": "incremental",
+      "drift_detected": false,
+      "drift_detail": "",
+      "first_date": "2020-01-02",
+      "last_date": "2026-07-30",
+      "row_count": 1652,
+      "rows_added": 0
+    },
+    "MSFT": {
+      "ticker": "MSFT",
+      "mode": "incremental",
+      "drift_detected": false,
+      "drift_detail": "",
+      "first_date": "2020-01-02",
+      "last_date": "2026-07-30",
+      "row_count": 1652,
+      "rows_added": 0
+    },
+    "GOOGL": {
+      "ticker": "GOOGL",
+      "mode": "incremental",
+      "drift_detected": false,
+      "drift_detail": "",
+      "first_date": "2020-01-02",
+      "last_date": "2026-07-30",
+      "row_count": 1652,
+      "rows_added": 0
+    },
+    "AMZN": {
+      "ticker": "AMZN",
+      "mode": "incremental",
+      "drift_detected": false,
+      "drift_detail": "",
+      "first_date": "2020-01-02",
+      "last_date": "2026-07-30",
+      "row_count": 1652,
+      "rows_added": 0
+    },
+    "JPM": {
+      "ticker": "JPM",
+      "mode": "incremental",
+      "drift_detected": false,
+      "drift_detail": "",
+      "first_date": "2020-01-02",
+      "last_date": "2026-07-30",
+      "row_count": 1652,
+      "rows_added": 0
+    }
+  }
+}

@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+.venv/
+venv/
+env/
+
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Per-contributor run output. Not committed, to avoid conflicts between people.
+results/
+
+# NOTE: data/ IS committed (~3 MB). Yahoo restates historical prices
+# retroactively, so committing the data is the only way to guarantee everyone
+# trains on exactly the same snapshot.

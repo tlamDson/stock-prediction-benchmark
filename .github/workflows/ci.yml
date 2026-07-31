@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  # Run on every branch so contributors get feedback before opening a PR.
+  push:
+    branches: ["**"]
+  # Must be green before merging into develop/main (enforced by branch protection).
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # This suite includes test_committed_parquet_is_readable_and_valid, which
+      # reads the parquet file straight from the repo and re-runs all 8 quality
+      # gates. That is the safety net against git corrupting a binary file
+      # (e.g. core.autocrlf rewriting 0x0A -> 0x0D0A on Windows).
+      - name: Run tests
+        run: python -m pytest tests/ -v
+
+      - name: Check the scoring harness still runs
+        run: |
+          python task.py
+          python evaluate.py models/baseline_zero.py
+          python evaluate.py models/baseline_mean.py
