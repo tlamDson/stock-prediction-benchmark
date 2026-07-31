@@ -1,5 +1,18 @@
-yfinance>=1.5.2
+# Core dependencies for the dataset and the scoring harness.
 pandas>=2.3.0
 numpy>=2.3.0
 pyarrow>=23.0.0
+
+# Required by pandas for Series.corr(method="spearman"), which evaluate.py uses
+# to compute the IC metric. pandas does not declare it, so it must be listed
+# explicitly or a clean environment fails with ModuleNotFoundError.
+scipy>=1.11.0
+
+# Only needed to refresh the data with run_scrape.py, not to train.
+yfinance>=1.5.2
+
 pytest>=8.0.0
+
+# Not used by the harness itself, but CONTRIBUTING.md suggests starting with
+# Ridge/Lasso and gradient boosting, so contributors will want it.
+scikit-learn>=1.5.0
