@@ -65,19 +65,24 @@ def test_no_duplicates_catches_repeated_row():
 
 
 def test_extreme_returns_catches_unadjusted_split_jump():
-    """The main trap: a 20x jump with no corresponding split adjustment."""
+    """The main trap: a 20x jump with no corresponding split adjustment.
+
+    A warning, not an error -- see check_extreme_returns' docstring -- but it must
+    still be surfaced.
+    """
     df = make_frame(n=40)
     df.loc[20:, "adj_close"] = df.loc[20:, "adj_close"] * 20
-    issues = errors_of(validate.check_extreme_returns(df), "extreme_returns")
+    issues = validate.check_extreme_returns(df)
     assert issues, "failed to catch a 20x jump from an unadjusted split"
+    assert issues[0].severity == "warning"
     assert "2024-01-26" in str(issues[0]) or "log return" in str(issues[0])
 
 
 def test_extreme_returns_allows_covid_scale_crash():
-    """A -13% session like March 2020 is real and must not be flagged."""
+    """A -13% session like March 2020 is real and must not be flagged at all."""
     df = make_frame(n=40)
     df.loc[20:, "adj_close"] = df.loc[20:, "adj_close"] * 0.87
-    assert not errors_of(validate.check_extreme_returns(df), "extreme_returns")
+    assert not validate.check_extreme_returns(df)
 
 
 def test_coverage_catches_missing_rows_in_one_ticker():

@@ -26,7 +26,7 @@ CARD_PATH = DOCS_DIR / "DATA_CARD.md"
 # that was measured and makes the mismatch WORSE, not better.
 #
 # The real problem is on the READ side: read_csv's default float parser is fast
-# but not correctly rounded, and is off by 1 ULP on ~6,500 of 8,260 cells. Even
+# but not correctly rounded, and is off by 1 ULP on a large fraction of cells. Even
 # float_precision="high" is wrong. Only "round_trip" matches exactly.
 CSV_READ_KWARGS = {"parse_dates": ["date"], "float_precision": "round_trip"}
 
@@ -51,13 +51,20 @@ def build_data_card(df: pd.DataFrame, log: dict) -> str:
     corr = rets.corr()
     off_diag = corr.values[np.triu_indices_from(corr.values, k=1)]
 
+    abs_rets = rets.abs()
+    large_date, large_ticker = abs_rets.stack().idxmax()
+    large_pct = abs_rets.loc[large_date, large_ticker] * 100
+
     tr, va, te = task.split(df.copy())
     split_table = "\n".join(
         f"| {name} | {p['date'].min().date()} to {p['date'].max().date()} | {len(p):,} |"
         for name, p in (("train", tr), ("val", va), ("test", te))
     )
 
-    return f"""# Data Card - Daily stock prices, 5 tickers
+    rows_per_ticker = (f"{counts.iloc[0]:,} per ticker" if counts.nunique() == 1
+                        else f"{counts.min():,}-{counts.max():,} per ticker")
+
+    return f"""# Data Card - Daily stock prices, {len(tickers)} tickers
 
 ## Summary
 
@@ -66,7 +73,7 @@ def build_data_card(df: pd.DataFrame, log: dict) -> str:
 | **Contents** | Daily OHLCV plus adjusted prices for {len(tickers)} US equities |
 | **Tickers** | {", ".join(f"`{t}`" for t in tickers)} |
 | **Date range** | {d0.date()} to {d1.date()} ({n_sessions:,} trading sessions) |
-| **Rows** | {len(df):,} ({counts.iloc[0]:,} per ticker) |
+| **Rows** | {len(df):,} ({rows_per_ticker}) |
 | **Source** | Yahoo Finance, via the `yfinance` library {log.get("yfinance_version", "?")} |
 | **Scraped at** | {log.get("scraped_at_utc", "?")} |
 | **Price unit** | USD |
@@ -89,7 +96,7 @@ pd.read_csv("data/processed/prices.csv", parse_dates=["date"],
 ```
 
 Without `float_precision="round_trip"`, pandas' default float parser is off by
-1 ULP on roughly 6,500 of 8,260 cells -- numerically harmless, but the CSV then
+1 ULP on a large fraction of cells -- numerically harmless, but the CSV then
 no longer matches the parquet bit-for-bit. With it, the two files match exactly.
 Reading the parquet remains the safest option.
 
@@ -167,16 +174,16 @@ there are only about **{n_sessions // task.HORIZON} non-overlapping windows per
 ticker**. The validation split alone has roughly
 {va['date'].nunique() // task.HORIZON} independent windows per ticker.
 
-The five tickers are also highly correlated: the mean pairwise correlation of
-daily log returns is **{off_diag.mean():.2f}** (min {off_diag.min():.2f}, max
-{off_diag.max():.2f}). These are nowhere near five independent series.
+The {len(tickers)} tickers are also correlated with one another: the mean pairwise
+correlation of daily log returns is **{off_diag.mean():.2f}** (min {off_diag.min():.2f},
+max {off_diag.max():.2f}). These are nowhere near {len(tickers)} independent series.
 
 Practical consequence: prefer simple models over deep learning, and treat a
 few-percent metric difference between two models as probable noise.
 
 ### 5. Survivorship bias
 
-These five tickers were chosen in {d1.year} -- that is, chosen with the benefit
+These {len(tickers)} tickers were chosen in {d1.year} -- that is, chosen with the benefit
 of knowing they did well. Nothing in the dataset went bankrupt or was delisted. A
 model evaluated here will look better than the same model applied to a basket
 selected at the start of the period. This is not a data defect, but it must be
@@ -210,13 +217,16 @@ Dividend payments in range:
 
 ## Quality checks
 
-The dataset passes all 8 gates in [`validate.py`](../validate.py): no duplicates ·
-no NaNs · OHLC consistency · non-negative volume · even session coverage across
-tickers · no unexpected calendar gaps · no `|log return| > 0.25` · `adj_*`
-consistent with `adj_close`.
+The dataset passes every **error**-severity gate in [`validate.py`](../validate.py): no
+duplicates · no NaNs · OHLC consistency · non-negative volume · even session coverage
+across tickers · `adj_*` consistent with `adj_close`. Calendar gaps and single-session
+moves beyond `|log return| > {config.EXTREME_RETURN_THRESHOLD}` are reported as
+**warnings** (printed by `build_dataset.build()`) rather than blocking the build --
+at this universe size and time range, genuine >25% sessions are expected, and each one
+should be reconcilable with a real market event (an earnings surprise, a crash).
 
-The largest move in the dataset is the March 2020 COVID crash
-(+/-{rets.abs().max().max() * 100:.1f}%), which is a real move rather than a data error.
+The largest single-session move in the dataset is **{large_ticker}** on
+**{large_date.date()}** ({large_pct:.1f}%), which is a real move rather than a data error.
 """
 
 

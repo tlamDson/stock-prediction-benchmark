@@ -89,10 +89,11 @@ a good result.
 Always read these next to the `baseline-zero` row. An RMSE of `0.062` sounds small until
 you notice the baseline scores `0.064` — the absolute number says nothing on its own.
 
-**On statistical significance**: the validation split has 1,170 rows but only about
-**16 non-overlapping windows per ticker**, and the five tickers are highly correlated with
-one another. A few percent between two models is quite possibly noise. Don't claim model A
-beats model B on the strength of a 1% RMSE difference.
+**On statistical significance**: the validation split has 5,850 rows but only about
+**16 non-overlapping windows per ticker**, and the 25 tickers are correlated with one
+another (mean pairwise daily-return correlation 0.34, up to 0.90 for close peers). A few
+percent between two models is quite possibly noise. Don't claim model A beats model B on
+the strength of a 1% RMSE difference.
 
 ## Model ideas
 

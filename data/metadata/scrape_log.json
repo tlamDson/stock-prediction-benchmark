@@ -1,59 +1,259 @@
 {
-  "scraped_at_utc": "2026-07-31T10:04:59+00:00",
-  "yfinance_version": "1.5.2",
-  "start_date": "2020-01-01",
+  "scraped_at_utc": "2026-08-13T15:13:22+00:00",
+  "yfinance_version": "1.6.0",
+  "start_date": "2017-01-01",
   "interval": "1d",
   "validation_passed": true,
   "tickers": {
     "AAPL": {
       "ticker": "AAPL",
-      "mode": "incremental",
+      "mode": "full",
       "drift_detected": false,
       "drift_detail": "",
-      "first_date": "2020-01-02",
-      "last_date": "2026-07-30",
-      "row_count": 1652,
-      "rows_added": 0
+      "first_date": "2017-01-03",
+      "last_date": "2026-08-13",
+      "row_count": 2416,
+      "rows_added": 2416
     },
     "MSFT": {
       "ticker": "MSFT",
-      "mode": "incremental",
+      "mode": "full",
       "drift_detected": false,
       "drift_detail": "",
-      "first_date": "2020-01-02",
-      "last_date": "2026-07-30",
-      "row_count": 1652,
-      "rows_added": 0
+      "first_date": "2017-01-03",
+      "last_date": "2026-08-13",
+      "row_count": 2416,
+      "rows_added": 2416
     },
     "GOOGL": {
       "ticker": "GOOGL",
-      "mode": "incremental",
+      "mode": "full",
       "drift_detected": false,
       "drift_detail": "",
-      "first_date": "2020-01-02",
-      "last_date": "2026-07-30",
-      "row_count": 1652,
-      "rows_added": 0
+      "first_date": "2017-01-03",
+      "last_date": "2026-08-13",
+      "row_count": 2416,
+      "rows_added": 2416
     },
     "AMZN": {
       "ticker": "AMZN",
-      "mode": "incremental",
+      "mode": "full",
       "drift_detected": false,
       "drift_detail": "",
-      "first_date": "2020-01-02",
-      "last_date": "2026-07-30",
-      "row_count": 1652,
-      "rows_added": 0
+      "first_date": "2017-01-03",
+      "last_date": "2026-08-13",
+      "row_count": 2416,
+      "rows_added": 2416
     },
     "JPM": {
       "ticker": "JPM",
-      "mode": "incremental",
+      "mode": "full",
       "drift_detected": false,
       "drift_detail": "",
-      "first_date": "2020-01-02",
-      "last_date": "2026-07-30",
-      "row_count": 1652,
-      "rows_added": 0
+      "first_date": "2017-01-03",
+      "last_date": "2026-08-13",
+      "row_count": 2416,
+      "rows_added": 2416
+    },
+    "NVDA": {
+      "ticker": "NVDA",
+      "mode": "full",
+      "drift_detected": false,
+      "drift_detail": "",
+      "first_date": "2017-01-03",
+      "last_date": "2026-08-13",
+      "row_count": 2416,
+      "rows_added": 2416
+    },
+    "AVGO": {
+      "ticker": "AVGO",
+      "mode": "full",
+      "drift_detected": false,
+      "drift_detail": "",
+      "first_date": "2017-01-03",
+      "last_date": "2026-08-13",
+      "row_count": 2416,
+      "rows_added": 2416
+    },
+    "ORCL": {
+      "ticker": "ORCL",
+      "mode": "full",
+      "drift_detected": false,
+      "drift_detail": "",
+      "first_date": "2017-01-03",
+      "last_date": "2026-08-13",
+      "row_count": 2416,
+      "rows_added": 2416
+    },
+    "META": {
+      "ticker": "META",
+      "mode": "full",
+      "drift_detected": false,
+      "drift_detail": "",
+      "first_date": "2017-01-03",
+      "last_date": "2026-08-13",
+      "row_count": 2416,
+      "rows_added": 2416
+    },
+    "NFLX": {
+      "ticker": "NFLX",
+      "mode": "full",
+      "drift_detected": false,
+      "drift_detail": "",
+      "first_date": "2017-01-03",
+      "last_date": "2026-08-13",
+      "row_count": 2416,
+      "rows_added": 2416
+    },
+    "DIS": {
+      "ticker": "DIS",
+      "mode": "full",
+      "drift_detected": false,
+      "drift_detail": "",
+      "first_date": "2017-01-03",
+      "last_date": "2026-08-13",
+      "row_count": 2416,
+      "rows_added": 2416
+    },
+    "TSLA": {
+      "ticker": "TSLA",
+      "mode": "full",
+      "drift_detected": false,
+      "drift_detail": "",
+      "first_date": "2017-01-03",
+      "last_date": "2026-08-13",
+      "row_count": 2416,
+      "rows_added": 2416
+    },
+    "HD": {
+      "ticker": "HD",
+      "mode": "full",
+      "drift_detected": false,
+      "drift_detail": "",
+      "first_date": "2017-01-03",
+      "last_date": "2026-08-13",
+      "row_count": 2416,
+      "rows_added": 2416
+    },
+    "MCD": {
+      "ticker": "MCD",
+      "mode": "full",
+      "drift_detected": false,
+      "drift_detail": "",
+      "first_date": "2017-01-03",
+      "last_date": "2026-08-13",
+      "row_count": 2416,
+      "rows_added": 2416
+    },
+    "PG": {
+      "ticker": "PG",
+      "mode": "full",
+      "drift_detected": false,
+      "drift_detail": "",
+      "first_date": "2017-01-03",
+      "last_date": "2026-08-13",
+      "row_count": 2416,
+      "rows_added": 2416
+    },
+    "KO": {
+      "ticker": "KO",
+      "mode": "full",
+      "drift_detected": false,
+      "drift_detail": "",
+      "first_date": "2017-01-03",
+      "last_date": "2026-08-13",
+      "row_count": 2416,
+      "rows_added": 2416
+    },
+    "WMT": {
+      "ticker": "WMT",
+      "mode": "full",
+      "drift_detected": false,
+      "drift_detail": "",
+      "first_date": "2017-01-03",
+      "last_date": "2026-08-13",
+      "row_count": 2416,
+      "rows_added": 2416
+    },
+    "UNH": {
+      "ticker": "UNH",
+      "mode": "full",
+      "drift_detected": false,
+      "drift_detail": "",
+      "first_date": "2017-01-03",
+      "last_date": "2026-08-13",
+      "row_count": 2416,
+      "rows_added": 2416
+    },
+    "JNJ": {
+      "ticker": "JNJ",
+      "mode": "full",
+      "drift_detected": false,
+      "drift_detail": "",
+      "first_date": "2017-01-03",
+      "last_date": "2026-08-13",
+      "row_count": 2416,
+      "rows_added": 2416
+    },
+    "LLY": {
+      "ticker": "LLY",
+      "mode": "full",
+      "drift_detected": false,
+      "drift_detail": "",
+      "first_date": "2017-01-03",
+      "last_date": "2026-08-13",
+      "row_count": 2416,
+      "rows_added": 2416
+    },
+    "XOM": {
+      "ticker": "XOM",
+      "mode": "full",
+      "drift_detected": false,
+      "drift_detail": "",
+      "first_date": "2017-01-03",
+      "last_date": "2026-08-13",
+      "row_count": 2416,
+      "rows_added": 2416
+    },
+    "CVX": {
+      "ticker": "CVX",
+      "mode": "full",
+      "drift_detected": false,
+      "drift_detail": "",
+      "first_date": "2017-01-03",
+      "last_date": "2026-08-13",
+      "row_count": 2416,
+      "rows_added": 2416
+    },
+    "V": {
+      "ticker": "V",
+      "mode": "full",
+      "drift_detected": false,
+      "drift_detail": "",
+      "first_date": "2017-01-03",
+      "last_date": "2026-08-13",
+      "row_count": 2416,
+      "rows_added": 2416
+    },
+    "MA": {
+      "ticker": "MA",
+      "mode": "full",
+      "drift_detected": false,
+      "drift_detail": "",
+      "first_date": "2017-01-03",
+      "last_date": "2026-08-13",
+      "row_count": 2416,
+      "rows_added": 2416
+    },
+    "CAT": {
+      "ticker": "CAT",
+      "mode": "full",
+      "drift_detected": false,
+      "drift_detail": "",
+      "first_date": "2017-01-03",
+      "last_date": "2026-08-13",
+      "row_count": 2416,
+      "rows_added": 2416
     }
   }
 }

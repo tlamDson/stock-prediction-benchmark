@@ -222,7 +222,7 @@ def scrape_all(tickers: list[str], *, start: str | None = None, end: str | None 
                force_full: bool = False) -> list[dict]:
     """Fetch tickers one at a time.
 
-    Sequential takes only a few seconds for five tickers, and unlike
+    Sequential takes a couple of minutes for a few dozen tickers, and unlike
     yf.download() with multiple symbols, one failing ticker does not take down
     the whole batch.
     """
