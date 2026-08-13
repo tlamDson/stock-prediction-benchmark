@@ -3,9 +3,32 @@
 from pathlib import Path
 
 # --- Data scope ---
-TICKERS = ["AAPL", "MSFT", "GOOGL", "AMZN", "JPM"]
+# Mega-caps only, every one of them listed well before START_DATE, so all tickers
+# share the same session count and check_coverage stays meaningful. Grouped by GICS
+# sector: a single-sector universe would make the cross-sectional features that
+# CONTRIBUTING.md suggests nearly useless.
+TICKERS = [
+    # The original benchmark five
+    "AAPL", "MSFT", "GOOGL", "AMZN", "JPM",
+    # Information Technology
+    "NVDA", "AVGO", "ORCL",
+    # Communication Services
+    "META", "NFLX", "DIS",
+    # Consumer Discretionary
+    "TSLA", "HD", "MCD",
+    # Consumer Staples
+    "PG", "KO", "WMT",
+    # Health Care
+    "UNH", "JNJ", "LLY",
+    # Energy
+    "XOM", "CVX",
+    # Financials
+    "V", "MA",
+    # Industrials
+    "CAT",
+]
 
-START_DATE = "2020-01-01"
+START_DATE = "2017-01-01"
 END_DATE = None  # None = today
 INTERVAL = "1d"
 

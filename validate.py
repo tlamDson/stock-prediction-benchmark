@@ -89,7 +89,7 @@ def check_volume(df: pd.DataFrame) -> list[Issue]:
 
 
 def check_coverage(df: pd.DataFrame) -> list[Issue]:
-    """All five tickers trade on US exchanges, so session counts should match closely."""
+    """All tickers trade on US exchanges, so session counts should match closely."""
     counts = df.groupby("ticker").size()
     if len(counts) < 2:
         return []
@@ -121,12 +121,16 @@ def check_calendar_gaps(df: pd.DataFrame) -> list[Issue]:
 
 
 def check_extreme_returns(df: pd.DataFrame) -> list[Issue]:
-    """Catch fake price jumps caused by inconsistent split adjustment.
+    """Flag single-session moves large enough to be worth reading by eye.
 
-    Prices in this dataset are already split-adjusted, so a >25% single-session
-    move signals corrupt data (or a genuinely extraordinary event worth checking
-    by hand). The March 2020 COVID crash produced ~13% sessions, well under this
-    threshold.
+    A >25% session can mean corrupt data, but across a 25-ticker universe over
+    nearly a decade it is usually real: META fell 26% on 2022-02-03, NFLX 35% on
+    2022-04-20, and the March 2020 COVID crash moved several names past the
+    threshold. So this is a *warning* -- it surfaces the dates without blocking
+    the build, and each one should be reconcilable with a real market event.
+
+    Inconsistent split adjustment, the failure this originally guarded against,
+    is caught structurally by check_adjustment_consistency, which stays an error.
     """
     issues = []
     for ticker, g in df.groupby("ticker"):
@@ -136,11 +140,11 @@ def check_extreme_returns(df: pd.DataFrame) -> list[Issue]:
         if extreme.any():
             rows = g.loc[extreme, "date"].dt.strftime("%Y-%m-%d").tolist()[:5]
             vals = logret[extreme].round(3).tolist()[:5]
-            issues.append(Issue("extreme_returns", "error",
+            issues.append(Issue("extreme_returns", "warning",
                                 f"{ticker}: {int(extreme.sum())} sessions with |log return| > "
                                 f"{config.EXTREME_RETURN_THRESHOLD}. "
                                 f"Dates: {rows}, values: {vals}. "
-                                f"Suspect inconsistent split adjustment."))
+                                f"Check each against a real market event."))
     return issues
 
 

@@ -27,7 +27,8 @@ def parse_args(argv=None) -> argparse.Namespace:
                    help=f"Tickers to fetch (default: {' '.join(config.TICKERS)})")
     p.add_argument("--start", default=config.START_DATE,
                    help=f"Start date (default: {config.START_DATE})")
-    p.add_argument("--end", default=None, help="End date (default: today)")
+    p.add_argument("--end", default=config.END_DATE,
+                   help=f"End date (default: {config.END_DATE or 'today'})")
     p.add_argument("--full-refresh", action="store_true",
                    help="Ignore stored data and re-fetch from scratch")
     p.add_argument("--skip-build", action="store_true",

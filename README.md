@@ -3,11 +3,13 @@
 A cleaned daily stock price dataset plus a shared evaluation harness, so several
 people can implement their own models and **get comparable results**.
 
-**The task**: predict the 14-session log return of `AAPL`, `MSFT`, `GOOGL`, `AMZN`, `JPM`.
+**The task**: predict the 14-session log return of 25 US mega-caps across 10 sectors
+(`AAPL`, `MSFT`, `GOOGL`, `AMZN`, `JPM`, `NVDA`, `AVGO`, `ORCL`, `META`, `NFLX`, `DIS`,
+`TSLA`, `HD`, `MCD`, `PG`, `KO`, `WMT`, `UNH`, `JNJ`, `LLY`, `XOM`, `CVX`, `V`, `MA`, `CAT`).
 
 | | |
 |---|---|
-| Data | 8,260 rows (5 tickers × 1,652 sessions), 2020-01-02 to 2026-07-30 |
+| Data | 60,400 rows (25 tickers × 2,416 sessions), 2017-01-03 to 2026-08-13 |
 | Source | Yahoo Finance via `yfinance` |
 | Target | `log(adj_close[t+14] / adj_close[t])` |
 | Metrics | RMSE · MAE · Directional Accuracy · Spearman IC |
@@ -88,7 +90,7 @@ Full details: [docs/DATA_CARD.md](docs/DATA_CARD.md).
 ## Four easy mistakes
 
 **1. Use `adj_close`, not `close`.** `close` is not dividend-adjusted; the gap reaches
-16% early in the period for tickers that pay regular dividends.
+34% over the full period for tickers that pay regular dividends.
 
 **2. Do not edit `task.py`.** Its constants (horizon, gap, split boundaries) are frozen so
 that everyone's results are comparable. Changing them breaks that.
